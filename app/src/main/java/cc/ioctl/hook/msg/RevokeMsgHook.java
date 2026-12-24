@@ -874,7 +874,12 @@ public class RevokeMsgHook extends CommonConfigFunctionHook {
         try {
             // message is query by shmsgseq, not by time ---> queryMessagesByShmsgseqFromDB
             // 定位方法名 ---> queryMsgItemByShmsgseq
-            if (HostInfo.requireMinQQVersion(QQVersion.QQ_9_0_60)) { // 9.0.60~9.0.68
+            if (HostInfo.requireMinQQVersion(QQVersion.QQ_9_5_0)) { // 9.5.0+
+                list = (List<?>) Reflex.invokeVirtual(mQQMsgFacade, "queryMsgItemByShmsgseq",
+                        uin, istroop, shmsgseq, msgUid,
+                        String.class, int.class, long.class, long.class,
+                        List.class);
+            } else if (HostInfo.requireMinQQVersion(QQVersion.QQ_9_0_60)) { // 9.0.60~9.0.68
                 list = (List<?>) Reflex.invokeVirtual(mQQMsgFacade, "t0",
                         uin, istroop, shmsgseq, msgUid,
                         String.class, int.class, long.class, long.class,
